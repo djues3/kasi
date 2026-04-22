@@ -10,11 +10,6 @@ private external fun wasiRawFdRead(
     fd: Int, iovs: Int, iovs_len: Int, nread: Int
 ): Int
 
-// We need it to run WasmEdge with the _initialize function
-@WasmExport
-fun dummy() {
-}
-
 @OptIn(UnsafeWasmMemoryApi::class)
 fun main() {
     println("Enter text (Ctrl+D to exit):")

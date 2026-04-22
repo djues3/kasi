@@ -133,7 +133,7 @@ fun Project.createWasmtimeExec(
     nodeMjsFile: RegularFileProperty,
     taskName: String,
     taskGroup: String?,
-    startFunction: String
+    startFunction: String? = null
 ): TaskProvider<Exec> {
     val outputDirectory = nodeMjsFile.map { it.asFile.parentFile }
     val wasmFileName = nodeMjsFile.map { "${it.asFile.nameWithoutExtension}.wasm" }
@@ -160,10 +160,10 @@ fun Project.createWasmtimeExec(
             newArgs.add("-W")
             newArgs.add("function-references,gc,exceptions")
 
-
-            newArgs.add("--invoke")
-            newArgs.add(startFunction)
-
+            startFunction?.let {
+                newArgs.add("--invoke")
+                newArgs.add(startFunction)
+            }
             newArgs.add(wasmFileName.get())
 
             args(newArgs)
@@ -199,7 +199,6 @@ tasks.withType<NodeJsExec>().all {
         inputFileProperty,
         name.replace("Node", "Wasmtime"),
         group,
-        "dummy"
     )
 
     wasmtimeRunTask.configure {
